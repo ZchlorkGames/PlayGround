@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111d" />
+  <title>STARFARER — Deep Space Survival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main class="game-shell">
+    <div id="viewport" aria-label="Three dimensional cutaway view of your spaceship"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Starfarer home"><span class="brand-mark">✳</span><span>STARFARER<small>DEEP SPACE SURVIVAL</small></span></a>
+      <div class="voyage"><span class="live-dot"></span><span>INTERSTELLAR VOYAGE</span><i></i><b id="day-count">DAY 01</b><i></i><span id="clock">08:42 SHIP TIME</span></div>
+      <button class="sound-button" id="sound-toggle" title="Toggle ambient sound">♫ <span>AMBIENCE ON</span></button>
+    </header>
+    <section class="left-rail">
+      <div class="rail-heading"><span>SHIP SYSTEMS</span><span class="status-pill"><b></b> NOMINAL</span></div>
+      <div class="resource-list" id="resources"></div>
+      <div class="mission-card">
+        <div class="eyebrow">CURRENT DIRECTIVE <span>01</span></div>
+        <h2 id="directive-title">Find a new<br>world to call home.</h2>
+        <p id="directive-copy">Survey the unknown. Keep your crew and ship alive.</p>
+        <div class="mission-progress"><div><span id="progress-label">DISCOVERIES</span><b id="progress-value">0 / 3</b></div><div class="progress-track"><i id="progress-bar"></i></div></div>
+      </div>
+      <div class="log-card"><div class="eyebrow">SHIP LOG <span class="log-live">● LIVE</span></div><div id="ship-log"></div></div>
+      <button class="help-link" id="help-button">⌘ &nbsp;HOW TO PLAY <span>↗</span></button>
+    </section>
+    <section class="right-rail">
+      <div class="room-header"><div><div class="eyebrow">CURRENT LOCATION</div><h1 id="room-title">The Observatory</h1></div><div class="room-index" id="room-index">01 <span>/ 06</span></div></div>
+      <p class="room-description" id="room-description">A glass canopy opens onto the endless dark. The universe is waiting to be found.</p>
+      <div class="room-tabs" id="room-tabs"></div>
+      <div class="room-actions" id="room-actions"></div>
+      <div class="target-card" id="target-card">
+        <div class="target-top"><span class="eyebrow">DEEP SPACE SCANNER</span><span class="scan-status"><b></b> READY</span></div>
+        <div class="target-display"><div class="target-icon" id="target-icon">✧</div><div><span id="target-kind">UNKNOWN SIGNAL</span><strong id="target-name">Something is out there</strong><small id="target-distance">SCANNER RANGE: 0.8 AU</small></div></div>
+        <button class="primary-button" id="scan-button">SCAN ANOMALY <span>↗</span></button>
+      </div>
+      <div class="map-card"><div class="map-heading"><span class="eyebrow">VESSEL MAP</span><span>DECK 01</span></div><div id="minimap" class="minimap"></div><div class="map-key"><span><i class="key-you"></i> YOU ARE HERE</span><span><i class="key-room"></i> ACCESSIBLE</span></div></div>
+    </section>
+    <footer class="bottom-hud"><div class="hud-tip"><span class="tip-icon">✦</span><span id="tip-text">Take a closer look. Every light in the dark could be a new discovery.</span></div><div class="ship-coords"><span>VESSEL</span><b>ODYSSEY-07</b><i></i><span>SECTOR</span><b id="sector">LYRA-9</b><i></i><span>CREW</span><b>01</b></div><div class="controls-hint">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="help-modal" hidden><div class="modal"><button class="modal-close" id="close-help">×</button><div class="eyebrow">WELCOME ABOARD</div><h2>Your ship. Your story.</h2><p>Explore the Odyssey, care for your crew, and chart the unknown reaches of space.</p><div class="help-grid"><article><span>01</span><h3>Explore</h3><p>Choose rooms from the tabs or vessel map. The observatory and cockpit let you scan deep-space wonders.</p></article><article><span>02</span><h3>Stay alive</h3><p>Grow food, purify water, and recycle oxygen. Your life-support reserves slowly run down over time.</p></article><article><span>03</span><h3>Stay alert</h3><p>Respond to strange signals and alien encounters from the ship log before they threaten your systems.</p></article></div><button class="primary-button" id="start-playing">LET'S GO <span>↗</span></button></div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
