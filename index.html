@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111c" />
+  <title>Space Observer — Night Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand-mark"><span class="brand-orbit"></span><span>SO</span></div>
+      <div class="rail-rule"></div>
+      <button class="rail-btn active" data-view="observatory" title="Observatory"><span>◉</span><small>OBSERVE</small></button>
+      <button class="rail-btn" data-view="research" title="Research"><span>⌘</span><small>RESEARCH</small></button>
+      <button class="rail-btn" data-view="archive" title="Archive"><span>▤</span><small>ARCHIVE</small></button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" id="calendarBtn" title="Night sky calendar"><span>▦</span><small>CALENDAR</small></button>
+      <div class="rail-bottom"><span class="live-dot"></span><small>SECTOR 07</small></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="wordmark"><span class="wordmark-star">✳</span> SPACE <b>OBSERVER</b><span class="wordmark-slash">/</span><span class="top-location">NORTH RIDGE STATION</span></div>
+        <div class="top-actions">
+          <div class="night-status"><span class="live-dot"></span><span>PERMANENT NIGHT</span></div>
+          <button class="icon-button" id="soundBtn" aria-label="Toggle ambient sound" title="Sound effects">♫</button>
+          <button class="shop-button" id="shopBtn"><span>＋</span> EQUIPMENT SHOP</button>
+        </div>
+      </header>
+
+      <section class="commandbar">
+        <div class="command-title"><span class="eyebrow">FIELD OPERATIONS <i>•</i> LIVE SESSION</span><h1>Night sky <em>observatory</em></h1></div>
+        <div class="command-stats">
+          <div class="stat-chip"><span class="stat-icon coin-icon">◈</span><div><small>CREDITS</small><strong id="coins">0</strong></div></div>
+          <div class="stat-chip"><span class="stat-icon">⌁</span><div><small>RESEARCH XP</small><strong id="xp">0</strong></div></div>
+          <div class="level-chip"><div class="level-number" id="level">00</div><div class="level-copy"><small>RESEARCHER</small><strong id="rank">TRAINEE</strong></div></div>
+        </div>
+      </section>
+
+      <div class="workspace" id="mainView">
+        <section class="sky-panel panel">
+          <div class="panel-topline"><div><span class="eyebrow">NIGHT SKY / FIELD VIEW</span><span class="panel-sub" id="fieldLabel">NORTH RIDGE · 34.1° N</span></div><div class="sky-actions"><span class="seeing"><i></i> SEEING 0.8″</span><button class="small-square" id="fullscreenBtn" title="Expand sky">⛶</button></div></div>
+          <div class="sky-stage" id="skyStage">
+            <canvas id="skyCanvas" aria-label="Illustrated night sky and observing station"></canvas>
+            <div class="sky-vignette"></div>
+            <div class="sky-grain"></div>
+            <div class="sky-caption"><span class="rec-dot"></span><span id="captureStatus">OBSERVATORY CAM 01</span><span class="caption-sep">/</span><span id="utcClock">00:00:00 UTC</span></div>
+            <div class="target-reticle"><span></span></div>
+            <div class="sky-object-label" id="skyLabel"><span class="label-line"></span><span id="skyLabelText">LUNA · 384,400 KM</span></div>
+            <div class="level-unlock-badge hidden" id="modeBadge">THERMAL IMAGING</div>
+            <div class="sky-controls">
+              <button class="mode-button active" id="opticalMode"><span class="mode-glyph">◉</span><span>OPTICAL</span></button>
+              <button class="mode-button locked" id="heatMode"><span class="mode-glyph">◌</span><span>HEAT <i>LV 10</i></span></button>
+              <button class="mode-button locked" id="radioMode"><span class="mode-glyph">⌁</span><span>RADIO <i>LV 20</i></span></button>
+            </div>
+          </div>
+          <div class="sky-footer"><div class="footer-location"><span class="location-pin">⌖</span><div><b>NORTH RIDGE OBSERVING DECK</b><small>ALT 2,410 M &nbsp;·&nbsp; CLEAR SKY &nbsp;·&nbsp; BORTLE 2</small></div></div><div class="sky-readings"><span>LOCAL SIDEREAL TIME <b>23:41:08</b></span><span>MOON PHASE <b>WAXING CRESCENT</b></span></div></div>
+        </section>
+
+        <aside class="right-column">
+          <section class="target-panel panel">
+            <div class="section-heading"><div><span class="eyebrow">TELESCOPE TARGET</span><h2 id="objectName">The Moon</h2></div><span class="target-number" id="objectIndex">01 / 01</span></div>
+            <div class="object-visual" id="objectVisual"><div class="object-glow"></div><div class="moon-disc"></div><span class="visual-star star-a"></span><span class="visual-star star-b"></span><span class="visual-star star-c"></span><div class="object-orbit"></div></div>
+            <div class="object-meta"><span class="object-type" id="objectType">TERRESTRIAL SATELLITE</span><span class="visibility"><i></i> IN RANGE</span></div>
+            <p class="object-description" id="objectDescription">Earth’s only natural satellite. Its cratered surface is a perfect first subject for your telescope.</p>
+            <div class="object-data"><div><small>DISTANCE</small><b id="objectDistance">384,400 km</b></div><div><small>MAGNITUDE</small><b id="objectMagnitude">−12.7</b></div><div><small>EXPOSURE</small><b id="objectExposure">1/250 s</b></div></div>
+            <button class="capture-button" id="captureBtn"><span class="capture-icon">◎</span><span class="capture-label">CAPTURE IMAGE<small>ARCHIVE TO RESEARCH LOG</small></span><span class="capture-arrow">↗</span></button>
+            <div class="cooldown-line"><span id="cooldownText">READY FOR EXPOSURE</span><span class="cooldown-track"><i id="cooldownProgress"></i></span></div>
+          </section>
+
+          <section class="catalog-panel panel">
+            <div class="section-heading catalog-heading"><div><span class="eyebrow">DETECTED OBJECTS</span><h3>Sky catalog <span id="catalogCount">01</span></h3></div><button class="scan-button" id="scanBtn">⌁ &nbsp; SCAN</button></div>
+            <div class="catalog-list" id="catalogList"></div>
+            <div class="dish-note"><span>⌁</span><p><b id="dishName">DISH ARRAY · MK I</b><small id="dishCopy">Scanning improves with dish upgrades</small></p><button id="dishShopBtn" title="Upgrade dish">↗</button></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="progress-strip panel">
+        <div class="progress-title"><span class="eyebrow">RESEARCH CAREER</span><div><b id="nextUnlock">NEXT MILESTONE</b><span id="nextUnlockText">Reach level 10 to unlock thermal imaging</span></div></div>
+        <div class="progress-track-wrap"><div class="progress-label"><span id="xpProgressLabel">LEVEL 0 PROGRESS</span><span id="xpProgressText">0 / 100 XP</span></div><div class="progress-track"><i id="xpProgress"></i></div></div>
+        <div class="milestone-dots"><span class="milestone reached" title="Start"></span><span title="Heat mode · Level 10"></span><span title="Radio · Level 20"></span><span title="Space center · Level 30"></span><span title="Space telescope · Level 40"></span><span title="Planet exploration · Level 50"></span></div>
+      </section>
+
+      <footer class="bottom-bar"><span>✳ &nbsp; DEEP SKY RESEARCH INITIATIVE</span><span>ALL TIMES UTC &nbsp; / &nbsp; THE NIGHT NEVER ENDS</span><span>BUILD 01.24.07</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toasts"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
